@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPEN PLAY WINREST | Panel de cobranza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <img class="imagen" src="./unnamed.png" alt="imagen" img>
+    </div>
+      <div><strong>OPEN PLAY WINREST</strong><span>Panel de gestión</span></div>
+    </div>
+
+    <nav class="navigation">
+      <a class="nav-link active" href="#"> Vista general</a>
+    </nav>
+
+     <div class="sidebar-bottom">
+     <a class="nav-link history-link" href="#" id="navHistory">
+        <span class="history-icon"></span>
+        Historial de Excel
+    </a>
+</div>
+
+  </aside>
+
+  <main class="main-content" id="inicio">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PANEL PRINCIPAL</p>
+        <h1>Vista general</h1>
+      </div>
+    </header>
+
+<section class="metric-grid" aria-label="Indicadores principales">
+
+<article class="metric-card">
+    <div class="metric-icon purple">▣</div>
+    <div>
+        <p>Dimensión más desfavorable</p>
+        <h2 id="statWorstDimension">---</h2>
+        <small id="statWorstDimensionDetail"></small>
+    </div>
+</article>
+
+<article class="metric-card">
+    <div class="metric-icon pink">!</div>
+    <div>
+        <p>Días con alerta roja</p>
+        <h2 id="statRedDays">0</h2>
+<small id="statRedDaysComparison"></small>
+    </div>
+</article>
+
+    <article class="metric-card">
+        <div class="metric-icon yellow">◷</div>
+        <div>
+            <p>Respuestas desfavorables</p>
+            <h2 id="statAverage">0</h2>
+<small id="statAverageComparison"></small>
+        </div>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-icon green" id="dominantColorIcon">●</div>
+        <div>
+            <p>Estado de alerta</p>
+            <h2 id="statDominantColor">---</h2>
+            <small id="statDominantColorComparison"></small>
+        </div>
+    </article>
+
+</section>
+
+
+<div class="charts-grid">
+
+    <article class="panel chart-panel combined-panel">
+
+        <div class="combined-layout">
+
+            <!-- ZONA IZQUIERDA -->
+            <section class="chart-main">
+
+                <div class="chart-heading">
+
+                    <div>
+                        <h2>Grafica</h2>
+                        <p></p>
+                    </div>
+
+                    <section class="excel-upload-panel">
+                        <label for="excelFile" class="upload-zone">
+                            <div class="upload-icon">↑</div>
+                            <strong>Importación de datos</strong>
+                            <span>EXCEL</span>
+                            <input type="file" id="excelFile"
+                                accept=".xlsx,.xls,.csv">
+                        </label>
+                        <label for="excelFile2" class="upload-zone">
+    <div class="upload-icon">↑</div>
+    <strong>Comparar evaluación</strong>
+    <span>SEGUNDO EXCEL</span>
+    <input type="file" id="excelFile2"
+        accept=".xlsx,.xls,.csv">
+</label>
+                    </section>
+
+                </div>
+
+
+
+
+                <div class="chart-wrap">
+                    <canvas id="periodChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <!-- ZONA DERECHA -->
+            <section class="risk-panel">
+
+                <div class="chart-heading">
+                    <div>
+                        <h2>Semaforo</h2>
+                        <p>Porcentaje favorable</p>
+                    </div>
+                </div>
+
+                <div class="risk-content">
+
+                    <div class="risk-circle" id="riskCircle">
+
+                        <div class="risk-center">
+                            <img
+                                id="riskImage"
+                                src="./image.png"
+                                alt="Indicador"
+                            >
+                            <span id="riskStatus">---</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+<div class="risk-legend">
+    <div>
+        <span class="risk-dot green"></span>
+        <span>Verde</span>
+        <strong id="riskGreenPercent">0%</strong>
+    </div>
+
+    <div>
+        <span class="risk-dot yellow"></span>
+        <span>Alerta amarilla</span>
+        <strong id="riskYellowPercent">0%</strong>
+    </div>
+
+    <div>
+        <span class="risk-dot red"></span>
+        <span>Alerta roja</span>
+        <strong id="riskRedPercent">0%</strong>
+    </div>
+</div>
+                
+
+            </section>
+
+        </div>
+<div class="day-selector">
+
+    <label for="periodSelect">Seleccionar período:</label>
+
+    <select id="periodSelect">
+        <option value="period1">Período 1</option>
+        <option value="period2">Período 2</option>
+        <option value="comparison">Comparativa</option>
+    </select>
+
+    <label for="daySelect">Seleccionar vista:</label>
+
+    <select id="daySelect">
+        <option value="weekly">Resumen semanal</option>
+    </select>
+
+</div>
+    </article>
+
+</div>
+
+
+    <footer>Proyecto acadademico · <span id="year"></span></footer>
+  </main>
+  <!-- MENÚ DE HISTORIAL -->
+<div class="history-modal" id="historyModal" hidden>
+
+    <section class="history-window">
+
+        <header class="history-header">
+            <div>
+                <span class="history-eyebrow">GESTIÓN DE ARCHIVOS</span>
+                <h2>Historial de Excel</h2>
+                <p>Consulta y descarga tus reportes mensuales.</p>
+            </div>
+
+            <button class="history-close" id="closeHistory" type="button">
+                ×
+            </button>
+        </header>
+
+        <div class="history-content">
+
+            <div class="history-section-heading">
+                <div>
+                    <h3>Reportes mensuales</h3>
+                    <p>Archivos organizados por período.</p>
+                </div>
+            </div>
+
+            <div class="history-list" id="historyList">
+
+                <div class="history-empty">
+                    <div class="history-empty-icon">▤</div>
+                    <h3>Aún no hay reportes guardados</h3>
+                    <p>
+                        Cuando guardes tus archivos Excel,
+                        aparecerán aquí organizados por mes y año.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="history-footer">
+            <span>OPEN PLAY WINREST · Archivo de reportes</span>
+        </footer>
+
+    </section>
+
+</div>
+<script src="history-menu.js"></script>
+<div class="period-modal" id="periodModal" hidden>
+
+    <div class="period-window">
+
+        <div class="period-header">
+            <div>
+                <span>ARCHIVO NUEVO</span>
+                <h2>Guardar reporte</h2>
+                <p>Indica a qué período pertenece este Excel.</p>
+            </div>
+
+            <button type="button" id="cancelPeriod" class="period-close">×</button>
+        </div>
+
+        <div class="period-body">
+
+            <label for="reportMonth">Mes del reporte</label>
+            <select id="reportMonth">
+                <option value="01">Enero</option>
+                <option value="02">Febrero</option>
+                <option value="03">Marzo</option>
+                <option value="04">Abril</option>
+                <option value="05">Mayo</option>
+                <option value="06">Junio</option>
+                <option value="07">Julio</option>
+                <option value="08">Agosto</option>
+                <option value="09">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+            </select>
+
+            <label for="reportYear">Año del reporte</label>
+            <input type="number" id="reportYear" min="2000" max="2100">
+
+            <p id="periodStatus" class="period-status"></p>
+
+            <button type="button" id="confirmPeriod" class="period-confirm">
+                Guardar reporte
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-config.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="excel-reader.js"></script>
+
+<script src="stats-engine.js"></script>
+<script src="risk-indicator.js"></script>
+
+<script src="history-menu.js"></script>
+</body>
+</html>
